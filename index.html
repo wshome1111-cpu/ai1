@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>연애 스타일 테스트</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff80ab;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4d88;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💖 연애 스타일 테스트 💖</h1>
+    <div id="quiz"></div>
+    <div id="result"></div>
+  </div>
+
+<script>
+const questions = [
+  {
+    q: "연인이 연락이 늦으면 나는?",
+    a: [
+      { text: "왜 늦었는지 계속 생각한다", type: "A" },
+      { text: "바쁘겠지 하고 넘긴다", type: "B" }
+    ]
+  },
+  {
+    q: "데이트 스타일은?",
+    a: [
+      { text: "계획을 꼼꼼히 짠다", type: "A" },
+      { text: "즉흥적으로 즐긴다", type: "B" }
+    ]
+  },
+  {
+    q: "사랑 표현은?",
+    a: [
+      { text: "자주 표현한다", type: "A" },
+      { text: "행동으로 보여준다", type: "B" }
+    ]
+  },
+  {
+    q: "갈등이 생기면?",
+    a: [
+      { text: "바로 대화로 해결", type: "A" },
+      { text: "시간을 두고 생각", type: "B" }
+    ]
+  },
+  {
+    q: "연애에서 중요한 것은?",
+    a: [
+      { text: "안정감", type: "A" },
+      { text: "재미", type: "B" }
+    ]
+  }
+];
+
+let current = 0;
+let score = { A: 0, B: 0 };
+
+function showQuestion() {
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+
+  if (current < questions.length) {
+    const q = questions[current];
+    const title = document.createElement('h2');
+    title.innerText = q.q;
+    quiz.appendChild(title);
+
+    q.a.forEach(answer => {
+      const btn = document.createElement('button');
+      btn.innerText = answer.text;
+      btn.onclick = () => selectAnswer(answer.type);
+      quiz.appendChild(btn);
+    });
+  } else {
+    showResult();
+  }
+}
+
+function selectAnswer(type) {
+  score[type]++;
+  current++;
+  showQuestion();
+}
+
+function showResult() {
+  const result = document.getElementById('result');
+  let style = '';
+  let match = '';
+
+  if (score.A > score.B) {
+    style = '💗 안정형 연애 스타일\n- 상대에게 헌신적이고 표현을 중요하게 생각함';
+    match = '✨ 추천 궁합: 자유롭고 여유로운 스타일 (B형)';
+  } else {
+    style = '💙 자유형 연애 스타일\n- 감정에 얽매이지 않고 편안한 관계를 선호함';
+    match = '✨ 추천 궁합: 안정적이고 표현이 많은 스타일 (A형)';
+  }
+
+  document.getElementById('quiz').innerHTML = '';
+  result.innerText = style + '\n\n' + match;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
